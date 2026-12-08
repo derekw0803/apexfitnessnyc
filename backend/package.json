@@ -8,6 +8,7 @@
     "dev": "nodemon",
     "build": "tsc",
     "serve": "node dist/index.js",
+    "test": "tsx --experimental-test-module-mocks --test \"src/**/*.test.ts\"",
     "db:start": "npx supabase start",
     "db:stop": "npx supabase stop",
     "db:status": "npx supabase status",
