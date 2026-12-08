@@ -15,7 +15,7 @@ describe('useContact submit() validation', () => {
     const { result } = renderHook(() => useContact());
 
     await act(async () => {
-      await result.current.submit();
+      await result.current.submit(true);
     });
 
     expect(result.current.status).toBe('error');
@@ -42,7 +42,7 @@ describe('useContact submit() validation', () => {
     });
 
     await act(async () => {
-      await result.current.submit();
+      await result.current.submit(true);
     });
 
     expect(result.current.fieldErrors).toEqual({
@@ -65,7 +65,7 @@ describe('useContact submit() validation', () => {
     });
 
     await act(async () => {
-      await result.current.submit();
+      await result.current.submit(true);
     });
 
     expect(result.current.fieldErrors.email).toBe('Enter a valid email address.');
@@ -90,7 +90,7 @@ describe('useContact submit() validation', () => {
     });
 
     await act(async () => {
-      await result.current.submit();
+      await result.current.submit(true);
     });
 
     expect(result.current.fieldErrors).toEqual({});
@@ -120,7 +120,7 @@ describe('useContact submit() validation', () => {
     });
 
     await act(async () => {
-      await result.current.submit();
+      await result.current.submit(true);
     });
 
     // A blank firstName/lastName/email should still fail validation —

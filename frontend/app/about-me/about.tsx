@@ -15,11 +15,6 @@ const FOUNDER_TIMELINE = [
     title: 'Built the APEX System',
     body: 'APEX became a complete protocol: training, nutrition, recovery, and progression logic designed specifically for older men who want measurable body-composition change without guesswork.',
   },
-  {
-    year: '2026',
-    title: 'Added Agentic AI Optimization',
-    body: 'The system evolved from coaching logic into an adaptive engine. Logged lifts, bodyweight trends, and recovery signals now feed into a dashboard that recommends the next training block automatically.',
-  },
 ];
 
 const TRAINING_BLOCKS = [
@@ -42,56 +37,6 @@ const TRAINING_BLOCKS = [
       'Heavier tension, strategic carries, and mobility-focused support work turn the previous eight weeks into visible performance change.',
   },
 ];
-
-// const AGENTIC_DASHBOARD = [
-//   {
-//     week: 'W1',
-//     movement: 'Trap Bar Deadlift',
-//     target: '4x6 @ 185 lbs',
-//     actual: '4x6 @ 185 lbs',
-//     next: '4x6 @ 195 lbs',
-//     status: 'On target',
-//   },
-//   {
-//     week: 'W1',
-//     movement: 'Weighted Pull-Ups',
-//     target: '4x6 @ BW+25',
-//     actual: '3x6 @ BW+25',
-//     next: '4x5 @ BW+25',
-//     status: 'Slight lag',
-//   },
-//   {
-//     week: 'W1',
-//     movement: 'Overhead Press',
-//     target: '4x6 @ 115 lbs',
-//     actual: '4x6 @ 120 lbs',
-//     next: '4x6 @ 125 lbs',
-//     status: 'Ahead',
-//   },
-//   {
-//     week: 'W2',
-//     movement: 'Romanian Deadlift',
-//     target: '4x8 @ 155 lbs',
-//     actual: '4x8 @ 155 lbs',
-//     next: '4x8 @ 165 lbs',
-//     status: 'On target',
-//   },
-// ];
-
-const STATUS_STYLES: Record<string, { color: string; background: string }> = {
-  'On target': {
-    color: 'var(--gold)',
-    background: 'rgba(200, 168, 75, 0.12)',
-  },
-  Ahead: {
-    color: '#77d77c',
-    background: 'rgba(119, 215, 124, 0.12)',
-  },
-  'Slight lag': {
-    color: '#f0c566',
-    background: 'rgba(240, 197, 102, 0.12)',
-  },
-};
 
 export default function AboutMePage() {
   return (
@@ -135,14 +80,14 @@ export default function AboutMePage() {
               me to create this platform, and help guys past 40 reclaim the body and health they
               once had.
             </p>
-            {/* <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '2rem' }}>
-              <a className="btn-gold" href="/programs">
-                Start Your Protocol
+            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', marginTop: '2rem' }}>
+              <a className="btn-gold" href="/contact">
+                Book Your Free Intro Call
               </a>
-              <a className="btn-outline" href="/about">
-                {/* View Original About Page 
+              <a className="btn-outline" href="/programs">
+                See The Program
               </a>
-            </div> */}
+            </div>
           </div>
 
           <div
@@ -332,9 +277,9 @@ export default function AboutMePage() {
 
       <section className="section" style={{ background: 'var(--charcoal)' }}>
         <div className="section-inner">
-          <div className="section-label">Training + AI</div>
+          <div className="section-label">The Program</div>
           <h2 id="training-logic" className="section-h2">
-            The Program Logic Behind The Dashboard.
+            The Program Logic Behind Your Results.
           </h2>
           <p className="section-sub" style={{ marginBottom: '3rem' }}>
             Three phases, twelve weeks, one system. Every block builds on the last to produce
@@ -387,94 +332,6 @@ export default function AboutMePage() {
               </Card>
             ))}
           </div>
-
-          {/* <div
-            style={{
-              border: '1px solid rgba(200, 168, 75, 0.22)',
-              background: 'rgba(5, 8, 16, 0.55)',
-              overflowX: 'auto',
-            }}
-          >
-            <div
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                padding: '1rem 1.25rem',
-                borderBottom: '1px solid var(--border)',
-              }}
-            >
-              <div
-                style={{
-                  fontFamily: "var(--font-condensed)",
-                  fontSize: '0.82rem',
-                  letterSpacing: '0.18em',
-                  textTransform: 'uppercase',
-                  color: 'var(--gold)',
-                }}
-              >
-                Agentic Performance Dashboard
-              </div>
-              <div style={{ color: 'var(--muted)', fontSize: '0.8rem' }}>
-                Training data synthesis preview
-              </div>
-            </div>
-            <table
-              style={{
-                width: '100%',
-                borderCollapse: 'collapse',
-                minWidth: 760,
-                fontFamily: "var(--font-condensed)",
-              }}
-            >
-              <thead>
-                <tr style={{ background: 'rgba(200, 168, 75, 0.06)' }}>
-                  {['Week', 'Movement', 'Target', 'Actual', 'AI Next', 'Status'].map((heading) => (
-                    <th
-                      key={heading}
-                      style={{
-                        padding: '0.95rem 1.1rem',
-                        textAlign: 'left',
-                        fontSize: '0.72rem',
-                        letterSpacing: '0.16em',
-                        textTransform: 'uppercase',
-                        color: 'var(--muted)',
-                        borderBottom: '1px solid var(--border)',
-                      }}
-                    >
-                      {heading}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {/* {AGENTIC_DASHBOARD.map((row) => (
-                  <tr key={`${row.week}-${row.movement}`} style={{ borderBottom: '1px solid var(--border)' }}>
-                    <td style={{ padding: '1rem 1.1rem', color: 'var(--gold)' }}>{row.week}</td>
-                    <td style={{ padding: '1rem 1.1rem', color: 'var(--cream)' }}>{row.movement}</td>
-                    <td style={{ padding: '1rem 1.1rem', color: 'var(--muted)' }}>{row.target}</td>
-                    <td style={{ padding: '1rem 1.1rem', color: 'var(--muted)' }}>{row.actual}</td>
-                    <td style={{ padding: '1rem 1.1rem', color: 'var(--gold)' }}>{row.next}</td>
-                    <td style={{ padding: '1rem 1.1rem' }}>
-                      <span
-                        style={{
-                          display: 'inline-block',
-                          padding: '0.3rem 0.75rem',
-                          color: STATUS_STYLES[row.status].color,
-                          background: STATUS_STYLES[row.status].background,
-                          letterSpacing: '0.12em',
-                          textTransform: 'uppercase',
-                          fontSize: '0.72rem',
-                        }}
-                      >
-                        {row.status}
-                      </span>
-                    </td>
-                  </tr>
-                ))} */}
-          {/* </tbody>
-            </table>
-          </div> */}
         </div>
       </section>
 

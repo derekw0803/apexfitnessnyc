@@ -28,12 +28,7 @@ export const PLANS: Plan[] = [
     name: '1-Month Program',
     amount: 30000,
     desc: 'Full access to the 4-week APEX foundation protocol and nutrition dashboard.',
-    features: [
-      'Month 1 Training Regiment',
-      'Macro Tracking Dashboard',
-      'Weekly Progress Tracking',
-      'Community Access',
-    ],
+    features: ['Month 1 Training Regiment', 'Macro Tracking Dashboard', 'Weekly Progress Tracking'],
   },
   {
     id: 'program-2-month',
@@ -49,11 +44,7 @@ export const PLANS: Plan[] = [
     name: '3-Month Program',
     amount: 60000,
     desc: 'The complete 12-week APEX lifecycle, including Longevity and Peak performance.',
-    features: [
-      'Everything in 2-Month',
-      'Month 3 Longevity Curriculum',
-      '90-Day Results Commitment',
-    ],
+    features: ['Everything in 2-Month', 'Month 3 Longevity Curriculum', 'Full 90-Day Program'],
   },
   {
     id: 'coaching-1-on-1',

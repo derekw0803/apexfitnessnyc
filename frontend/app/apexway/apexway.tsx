@@ -6,21 +6,16 @@ import { ArrowRight, ChartColumn, Dna, Shield, Zap } from 'lucide-react';
 const CREDENTIALS = [
   {
     num: '01',
-    title: 'Certified Strength & Conditioning Specialist (CSCS)',
-    body: 'The gold standard in performance coaching. Earned through rigorous study of biomechanics, exercise physiology, and periodization science, and applied specifically to the hormonal and musculoskeletal realities of men 40+.',
+    title: '5 Years Coaching Men 40+ in NYC',
+    body: 'Five years spent exclusively coaching the demographic most underserved by the fitness industry.',
   },
   {
     num: '02',
-    title: 'Precision Nutrition Certified Coach',
-    body: 'Trained in the science of hormone-optimized eating for the aging male. Carb timing, leucine thresholds, and anti-inflammatory protocols are core tools, not buzzwords.',
+    title: 'University of Michigan — Kinesiology',
+    body: 'A formal academic foundation in human movement, exercise physiology, and strength adaptation underlies every APEX protocol.',
   },
   {
     num: '03',
-    title: '5+ Years Coaching Men 40+ in NYC',
-    body: 'Over five years spent exclusively coaching the demographic most underserved by the fitness industry.',
-  },
-  {
-    num: '04',
     title: 'Applied Endocrinology & Longevity Research',
     body: 'Deep study of the clinical research on testosterone decline, sarcopenia, inflammaging, and metabolic shifts after 40. The APEX system is built on peer-reviewed science, not gym folklore.',
   },
@@ -40,7 +35,7 @@ const PHILOSOPHY = [
   {
     icon: ChartColumn,
     title: 'Data Drives Decisions',
-    body: 'Subjective feel is not a protocol. APEX tracks body composition, strength output, and recovery markers. The Agentic Engine then synthesizes that data into your next optimized training block.',
+    body: 'Subjective feel is not a protocol. APEX tracks body composition, strength output, and recovery markers, and your coach uses that data to build your next training block.',
   },
   {
     icon: Shield,
@@ -113,11 +108,11 @@ export default function AboutPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             {[
               {
-                val: '10+',
+                val: '5',
                 label: 'Years Coaching Men 40–70',
                 sub: 'Exclusively NYC-based clientele',
               },
-              { val: '22 lbs', label: 'Average Fat Loss', sub: 'Across 90-day program cohort' },
+              { val: '3', label: 'Program Phases', sub: 'Foundation, Accelerate, Peak' },
             ].map((s, i) => (
               <div
                 key={i}
@@ -174,8 +169,8 @@ export default function AboutPage() {
             The System.
           </h2>
           <p className="section-sub" style={{ marginBottom: '4rem' }}>
-            APEX is not built on gym hustle mythology. It&apos;s built on accredited science,
-            clinical research, and over a decade of measured outcomes with real men.
+            APEX is not built on gym hustle mythology. It&apos;s built on a kinesiology foundation,
+            applied clinical research, and five years of measured outcomes with real men.
           </p>
           <div style={{ display: 'flex', flexDirection: 'column' }}>
             {CREDENTIALS.map((c) => (
@@ -277,7 +272,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* ── Agentic AI Training Dashboard ──────────── */}
+      {/* ── Curriculum breakdown ──────────────────── */}
       <section className="section">
         <div className="section-inner" style={{ paddingTop: '3rem' }}>
           {/* Dashboard toggle */}

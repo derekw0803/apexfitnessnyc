@@ -8,7 +8,7 @@ export const metadata = pageMetadata({
   path: '/terms',
 });
 
-const updated = 'August 17, 2026';
+const updated = 'December 8, 2026';
 
 export default function TermsPage() {
   return (
@@ -63,6 +63,16 @@ export default function TermsPage() {
             including the risk of injury. You agree to disclose relevant medical conditions to your
             coach and to keep that information current.
           </p>
+          <p>
+            <strong style={{ color: 'var(--cream)' }}>Nutrition coaching</strong> provided through
+            the Service is general wellness coaching, not medical nutrition therapy, and is not a
+            substitute for care from a registered dietitian or physician. If you have a diagnosed
+            medical condition (including diabetes, kidney disease, an eating disorder, or a
+            condition requiring a medically supervised diet), you must get your physician&apos;s
+            clearance before starting a nutrition plan and tell your coach about that condition.
+            We may decline or pause nutrition coaching if a disclosed condition requires medical
+            supervision we are not positioned to provide.
+          </p>
 
           <h3 id="no-guarantee" style={sectionHeading}>
             2. Results and Claims
@@ -105,8 +115,21 @@ export default function TermsPage() {
             5. Refunds and Cancellation
           </h3>
           <p>
-            Refund requests are handled case by case. Contact us through our{' '}
-            <Link href="/contact">contact page</Link> to discuss a specific purchase.
+            <strong style={{ color: 'var(--cream)' }}>
+              You may cancel any purchase for a full refund within 3 business days of purchase
+            </strong>
+            , as long as you have not yet received or used any part of the program (e.g., no
+            training sessions, nutrition plan, or 1-on-1 coaching session delivered). Contact us
+            through our <Link href="/contact">contact page</Link> to cancel; approved refunds are
+            issued to your original payment method within 10 business days.
+          </p>
+          <p>
+            After that 3-day window, refund requests for the unused portion of a program are
+            handled case by case through the same contact page. This policy is being reviewed
+            against New York law governing health club and fitness service contracts (General
+            Business Law §§ 621&ndash;624); we will update this section if that review requires a
+            different cancellation window, notice, or financial-security arrangement for any
+            specific offer.
           </p>
 
           <h3 id="your-responsibilities" style={sectionHeading}>

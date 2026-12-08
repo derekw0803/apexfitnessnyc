@@ -44,13 +44,14 @@ export default function ContactPage() {
     <div className="section" style={{ minHeight: 'calc(100vh - 72px)' }}>
       <div className="section-inner">
         <div className="max-w-[600px] mb-16">
-          <div className="section-label">Contact</div>
+          <div className="section-label">Free Intro Call</div>
           <h2 id="contact" className="section-h2">
-            Get In Touch
+            Book Your Free Intro Call
           </h2>
           <p className="section-sub">
-            Ready to start your transformation? Fill out your details and a coach will reach out
-            within 24 hours.
+            A free, no-obligation 15–20 minute call to talk through your goals and figure out
+            which program fits. Fill out your details and a coach will reach out within 24 hours
+            to schedule it.
           </p>
         </div>
 

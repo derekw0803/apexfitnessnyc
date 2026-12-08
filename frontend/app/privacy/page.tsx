@@ -6,7 +6,7 @@ export const metadata = pageMetadata({
     'Learn how APEX collects, uses, and protects your personal information and how to exercise your privacy rights.',
   path: '/privacy',
 });
-const updated = 'June 23, 2026';
+const updated = 'December 8, 2026';
 
 export default function PrivacyPage() {
   return (
@@ -71,11 +71,20 @@ export default function PrivacyPage() {
             3. Consent for Health Information
           </h3>
           <p>
-            Before we collect any health or fitness data beyond basic contact information, we will
-            ask for your explicit, opt-in consent and explain how that specific data will be used.
-            You may withdraw consent at any time by contacting us, after which we will stop
-            collecting new health data from you and delete what we are not legally required to
-            retain.
+            Health and fitness data is collected through conversation with your coach — during
+            intake and ongoing check-ins — not through an automated form on this site. Your coach
+            will tell you what they&apos;re recording and why before doing so, and will ask for
+            your consent before recording anything beyond what&apos;s needed to run your program.
+            The member dashboard displays what your coach has recorded; it is not a self-logging
+            tool you submit data through directly.
+          </p>
+          <p>
+            You may withdraw consent at any time by contacting us through our{' '}
+            <a href="/contact">contact page</a> or at{' '}
+            <a href="mailto:privacy@apexhumanperformance.com">privacy@apexhumanperformance.com</a>.
+            A withdrawal or deletion request is reviewed and actioned by our team — it is not
+            instantaneous — and we will confirm once it&apos;s complete. See{' '}
+            <a href="#your-rights">Section 8</a> for what deletion means in practice.
           </p>
 
           <h3 id="how-we-share-information" style={sectionHeading}>
@@ -146,6 +155,16 @@ export default function PrivacyPage() {
             <li>Request deletion of your personal information</li>
             <li>Withdraw consent for the collection of health-related information</li>
           </ul>
+          <p style={{ marginTop: '1rem' }}>
+            Two different actions are available for client accounts, and they are not the same
+            thing. From your <a href="/account/delete">account settings</a>, you can deactivate
+            your login yourself at any time — this revokes access immediately but keeps your
+            payment and training history on file. A request made under this section instead asks
+            us to permanently erase that history too; because that removes records we and you may
+            need later (for billing disputes, program continuity if you return, or legal
+            obligations), we review each erasure request individually before completing it, rather
+            than deleting instantly and automatically.
+          </p>
           <p style={{ marginTop: '1.5rem' }}>
             <strong style={{ color: 'var(--cream)' }}>California residents (CCPA/CPRA).</strong> You
             have the right to know what personal information we collect, to request deletion or

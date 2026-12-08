@@ -33,6 +33,22 @@ export default function DeleteAccountPage() {
             .
           </p>
           <p>If you want access again, your coach will need to send you a new invite.</p>
+          <p>
+            Want your payment and health records permanently erased too, not just your login
+            deactivated? That&apos;s a separate, reviewed request —{' '}
+            <a href="/contact" style={{ color: 'var(--gold)' }}>
+              contact us
+            </a>{' '}
+            or email{' '}
+            <a href="mailto:privacy@apexhumanperformance.com" style={{ color: 'var(--gold)' }}>
+              privacy@apexhumanperformance.com
+            </a>{' '}
+            and we&apos;ll action it. See our{' '}
+            <a href="/privacy#your-rights" style={{ color: 'var(--gold)' }}>
+              Privacy Policy
+            </a>{' '}
+            for details.
+          </p>
         </div>
 
         <div style={{ marginTop: '2.5rem' }}>

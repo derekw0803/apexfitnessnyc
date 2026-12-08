@@ -16,15 +16,14 @@ import {
   TableBody,
   TableCell,
 } from '@/components/ui/table';
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { ChevronDown, Minus, Plus } from 'lucide-react';
 
 const TICKER_ITEMS = [
   '90-Day Transformation System',
   'Men 40+ Only',
   'Hormone-Optimized Nutrition',
-  "NYC's #1 Senior Men's Program",
-  '97% Completion Rate',
+  'NYC In-Person · Online Nationwide',
 ];
 
 const SCIENCE = [
@@ -110,12 +109,11 @@ const COMPARE = [
     competitors: 'Ignored or Misunderstood',
   },
   {
-    feature: 'Nutrition & Meal Tracking',
-    apex: 'Included — Macro Tracking Dashboard',
+    feature: 'Macro Tracking Dashboard',
+    apex: 'Included on the 1-Month Program and up',
     competitors: 'Not Included',
   },
   { feature: 'Weekly Progress Check-ins', apex: 'Included', competitors: 'Not Included' },
-  { feature: 'Community Access', apex: 'Included', competitors: 'Not Included' },
 ];
 
 const FAQS = [
@@ -136,41 +134,6 @@ const FAQS = [
     a: 'APEX is built for optimization, not just recovery. Members who enter already active routinely report the biggest gains, because for the first time their programming actually matches their physiology.',
   },
 ];
-
-function Counter({
-  target,
-  suffix = '',
-  prefix = '',
-}: {
-  target: number;
-  suffix?: string;
-  prefix?: string;
-}) {
-  const [val, setVal] = useState(0);
-  const ref = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    const observer = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      observer.disconnect();
-      let start = 0;
-      const step = Math.ceil(target / 60);
-      const t = setInterval(() => {
-        start = Math.min(start + step, target);
-        setVal(start);
-        if (start >= target) clearInterval(t);
-      }, 20);
-    });
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [target]);
-  return (
-    <span ref={ref}>
-      {prefix}
-      {val.toLocaleString()}
-      {suffix}
-    </span>
-  );
-}
 
 export default function Home() {
   const [activeMonth, setActiveMonth] = useState(0);
@@ -279,64 +242,6 @@ export default function Home() {
         </div>
       </div>
 
-      {/* ── Stats counters ───────────────────────────── */}
-      <section className="section" style={{ background: 'var(--charcoal)' }}>
-        <div className="section-inner">
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-              gap: '3rem',
-            }}
-          >
-            {[
-              {
-                val: 97,
-                suffix: '%',
-                label: 'Completion Rate',
-                sub: 'vs. 22% industry average for fitness programs',
-              },
-              {
-                val: 22,
-                suffix: 'lb',
-                label: 'Avg. Fat Loss',
-                sub: 'Average across 90-day program completers',
-              },
-            ].map((s, i) => (
-              <div key={i}>
-                <div
-                  style={{
-                    fontFamily: 'var(--font-display)',
-                    fontSize: 'clamp(2.5rem, 4vw, 3.5rem)',
-                    color: 'var(--gold)',
-                    lineHeight: 1,
-                  }}
-                >
-                  <Counter target={s.val} suffix={s.suffix ?? ''} />
-                </div>
-                <div
-                  style={{
-                    fontFamily: 'var(--font-condensed)',
-                    fontWeight: 700,
-                    letterSpacing: '0.08em',
-                    textTransform: 'uppercase',
-                    color: 'var(--cream)',
-                    marginTop: '0.5rem',
-                    marginBottom: '0.25rem',
-                    fontSize: '0.9rem',
-                  }}
-                >
-                  {s.label}
-                </div>
-                <div style={{ color: 'var(--muted)', fontSize: '0.82rem', lineHeight: 1.5 }}>
-                  {s.sub}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ── Science ──────────────────────────────────── */}
       <section className="section">
         <div className="section-inner">
@@ -396,65 +301,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── Performance metrics ──────────────────────── */}
-      <section className="section" style={{ background: 'var(--charcoal)' }}>
-        <div className="section-inner">
-          <div className="section-label">Program Performance vs. Industry</div>
-          <div
-            style={{
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
-              gap: '1.5rem',
-              marginTop: '2rem',
-            }}
-          >
-            {[
-              { label: '90-Day Completion Rate', val: '97%', sub: 'Industry Average 22%' },
-              { label: 'Member Satisfaction (NPS)', val: '94%', sub: '' },
-              { label: 'Avg. Fat Loss — 90 Days', val: '22 lbs', sub: 'NYC Gym Average 6 lbs' },
-              { label: 'Testosterone Improvement', val: '+34%', sub: '' },
-              { label: 'Members Who Renew', val: '89%', sub: '' },
-              { label: 'Recommend to a Friend', val: '96%', sub: '' },
-            ].map((m, i) => (
-              <Card
-                unstyled
-                key={i}
-                style={{
-                  background: 'var(--card)',
-                  border: '1px solid var(--border)',
-                  padding: '1.75rem',
-                }}
-              >
-                <div
-                  style={{
-                    fontFamily: 'var(--font-display)',
-                    fontSize: '2.2rem',
-                    color: 'var(--gold)',
-                    lineHeight: 1,
-                  }}
-                >
-                  {m.val}
-                </div>
-                <div
-                  style={{
-                    fontFamily: 'var(--font-condensed)',
-                    fontWeight: 700,
-                    letterSpacing: '0.06em',
-                    textTransform: 'uppercase',
-                    color: 'var(--cream)',
-                    fontSize: '0.82rem',
-                    margin: '0.5rem 0 0.25rem',
-                  }}
-                >
-                  {m.label}
-                </div>
-                {m.sub && <div style={{ color: 'var(--muted)', fontSize: '0.78rem' }}>{m.sub}</div>}
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ── Training preview ─────────────────────────── */}
       <section className="section">
         <div className="section-inner">
@@ -466,7 +312,8 @@ export default function Home() {
           </h2>
           <p className="section-sub" style={{ marginBottom: '3rem' }}>
             APEX workouts protect joints, maximize testosterone-boosting compound movements, and
-            scale with your recovery capacity. Every exercise is video-guided and coach-reviewed.
+            scale with your recovery capacity. Every exercise comes with written coaching cues and
+            a full reference library, reviewed by your coach.
           </p>
           <Tabs
             unstyled

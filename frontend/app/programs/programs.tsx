@@ -1,17 +1,17 @@
 import { Check } from 'lucide-react';
 import Link from 'next/link';
-import { PLANS } from '@/lib/plans';
+import { PLANS, formatDollars } from '@/lib/plans';
 
 /**
- * Informational only — no prices, no checkout. Purchasing now happens
- * exclusively through the logged-in /payments page; this page exists to
- * describe what each month of the program covers for visitors deciding
- * whether to reach out.
+ * Informational — states real starting prices, but no checkout here.
+ * Purchasing happens exclusively through the logged-in /payments page;
+ * this page exists to describe what each month of the program covers and
+ * costs for visitors deciding whether to reach out.
  *
- * Pulls name/desc/features straight from lib/plans.ts's PLANS (the same
- * catalogue checkout still prices from) rather than duplicating that copy,
+ * Pulls name/desc/features/price straight from lib/plans.ts's PLANS (the
+ * same catalogue checkout prices from) rather than duplicating that copy,
  * so this page can't drift out of sync with what the program actually
- * includes.
+ * includes or costs.
  */
 const MONTH_PLAN_IDS = ['program-1-month', 'program-2-month', 'program-3-month'];
 const monthPlans = MONTH_PLAN_IDS.map((id) => PLANS.find((p) => p.id === id)).filter(
@@ -78,12 +78,27 @@ export default function ProgramsPage() {
                   fontFamily: 'var(--font-display)',
                   fontSize: '2.5rem',
                   color: 'var(--cream)',
-                  marginBottom: '1rem',
+                  marginBottom: '0.5rem',
                   letterSpacing: '0.05em',
                 }}
               >
                 {plan.name}
               </h3>
+
+              <div
+                style={{
+                  color: 'var(--gold)',
+                  fontFamily: 'var(--font-condensed)',
+                  fontWeight: 700,
+                  fontSize: '1.1rem',
+                  marginBottom: '1rem',
+                }}
+              >
+                ${formatDollars(plan.amount)}{' '}
+                <span style={{ color: 'var(--muted)', fontWeight: 400, fontSize: '0.8rem' }}>
+                  one-time
+                </span>
+              </div>
 
               <p
                 style={{
@@ -120,6 +135,73 @@ export default function ProgramsPage() {
           ))}
         </div>
 
+        {/* Logistics */}
+        <div
+          style={{
+            marginTop: '3rem',
+            padding: '1.5rem 2rem',
+            background: 'var(--charcoal)',
+            border: '1px solid var(--border)',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+            gap: '1.5rem',
+          }}
+        >
+          <div>
+            <div
+              style={{
+                color: 'var(--gold)',
+                fontFamily: 'var(--font-condensed)',
+                fontSize: '0.75rem',
+                letterSpacing: '0.15em',
+                textTransform: 'uppercase',
+                marginBottom: '0.4rem',
+              }}
+            >
+              Where
+            </div>
+            <p style={{ color: 'var(--muted)', fontSize: '0.88rem', lineHeight: 1.6 }}>
+              In-person coaching in New York City. Online coaching and nutrition plans available
+              nationwide.
+            </p>
+          </div>
+          <div>
+            <div
+              style={{
+                color: 'var(--gold)',
+                fontFamily: 'var(--font-condensed)',
+                fontSize: '0.75rem',
+                letterSpacing: '0.15em',
+                textTransform: 'uppercase',
+                marginBottom: '0.4rem',
+              }}
+            >
+              Training Frequency
+            </div>
+            <p style={{ color: 'var(--muted)', fontSize: '0.88rem', lineHeight: 1.6 }}>
+              5 programmed training days per week, built around your schedule.
+            </p>
+          </div>
+          <div>
+            <div
+              style={{
+                color: 'var(--gold)',
+                fontFamily: 'var(--font-condensed)',
+                fontSize: '0.75rem',
+                letterSpacing: '0.15em',
+                textTransform: 'uppercase',
+                marginBottom: '0.4rem',
+              }}
+            >
+              Equipment
+            </div>
+            <p style={{ color: 'var(--muted)', fontSize: '0.88rem', lineHeight: 1.6 }}>
+              Standard gym equipment (barbell, dumbbells, trap bar, cardio machine) at a gym of
+              your choice. No specialized equipment to buy.
+            </p>
+          </div>
+        </div>
+
         {/* Add-on services */}
         <div style={{ textAlign: 'center', margin: '5rem 0 2.5rem' }}>
           <div className="section-label" style={{ justifyContent: 'center' }}>
@@ -153,12 +235,27 @@ export default function ProgramsPage() {
                   fontFamily: 'var(--font-display)',
                   fontSize: '2.5rem',
                   color: 'var(--cream)',
-                  marginBottom: '1rem',
+                  marginBottom: '0.5rem',
                   letterSpacing: '0.05em',
                 }}
               >
                 {plan.name}
               </h3>
+
+              <div
+                style={{
+                  color: 'var(--gold)',
+                  fontFamily: 'var(--font-condensed)',
+                  fontWeight: 700,
+                  fontSize: '1.1rem',
+                  marginBottom: '1rem',
+                }}
+              >
+                ${formatDollars(plan.amount)}{' '}
+                <span style={{ color: 'var(--muted)', fontWeight: 400, fontSize: '0.8rem' }}>
+                  one-time
+                </span>
+              </div>
 
               <p
                 style={{
@@ -207,7 +304,7 @@ export default function ProgramsPage() {
           }}
         >
           <Link className="btn-gold" href="/contact">
-            Get Started
+            Book Your Free Intro Call
           </Link>
           <Link className="btn-outline" href="/login">
             Member Login
