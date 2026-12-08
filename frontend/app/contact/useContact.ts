@@ -25,7 +25,7 @@ const useContact = () => {
   const [message, setMessage] = useState<string>('');
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
-  const submit = async () => {
+  const submit = async (consent: boolean) => {
     setFieldErrors({});
     setMessage('');
 
@@ -50,10 +50,13 @@ const useContact = () => {
     try {
       // Same-origin call: the API now ships with the site, so there is no
       // cross-origin base URL to configure and nothing pointing at localhost.
+      // consent rides along so the server has a persisted record of the
+      // affirmative consent action, not just a client-side gate on the
+      // submit button.
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, consent }),
       });
 
       const data = await response.json().catch(() => ({}));

@@ -35,16 +35,32 @@ describe('POST /api/contact', () => {
       firstName: 'First name is required.',
       lastName: 'Last name is required.',
       email: 'Email is required.',
+      consent: 'You must agree to the Privacy Policy to continue.',
     });
     expect(insertMock).not.toHaveBeenCalled();
   });
 
   it('rejects an invalid email', async () => {
-    const res = await POST(makeRequest({ firstName: 'Ada', lastName: 'Lovelace', email: 'nope' }));
+    const res = await POST(
+      makeRequest({ firstName: 'Ada', lastName: 'Lovelace', email: 'nope', consent: true }),
+    );
     const data = await res.json();
 
     expect(res.status).toBe(400);
     expect(data.fieldErrors).toEqual({ email: 'Enter a valid email address.' });
+  });
+
+  it('rejects a submission without consent, without touching the db', async () => {
+    const res = await POST(
+      makeRequest({ firstName: 'Ada', lastName: 'Lovelace', email: 'ada@example.com' }),
+    );
+    const data = await res.json();
+
+    expect(res.status).toBe(400);
+    expect(data.fieldErrors).toEqual({
+      consent: 'You must agree to the Privacy Policy to continue.',
+    });
+    expect(insertMock).not.toHaveBeenCalled();
   });
 
   it('silently accepts (200, no db write) when the honeypot field is filled', async () => {
@@ -67,6 +83,7 @@ describe('POST /api/contact', () => {
         lastName: '  Lovelace  ',
         email: '  ADA@Example.com  ',
         phone: '555-0100',
+        consent: true,
       }),
     );
     const data = await res.json();
@@ -79,6 +96,7 @@ describe('POST /api/contact', () => {
       last_name: 'Lovelace',
       phone: '555-0100',
       email: 'ada@example.com',
+      consent_at: expect.any(String),
     });
   });
 
@@ -86,7 +104,7 @@ describe('POST /api/contact', () => {
     insertMock.mockResolvedValue({ error: { message: 'connection refused: internal-host:5432' } });
 
     const res = await POST(
-      makeRequest({ firstName: 'Ada', lastName: 'Lovelace', email: 'ada@example.com' }),
+      makeRequest({ firstName: 'Ada', lastName: 'Lovelace', email: 'ada@example.com', consent: true }),
     );
     const data = await res.json();
 

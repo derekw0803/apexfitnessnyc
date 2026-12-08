@@ -37,7 +37,7 @@ export default function ContactPage() {
   function handleSubmit(e: React.SyntheticEvent<HTMLFormElement>) {
     e.preventDefault();
     if (!consent) return;
-    submit();
+    submit(consent);
   }
 
   return (

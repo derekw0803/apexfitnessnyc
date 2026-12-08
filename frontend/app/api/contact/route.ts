@@ -42,12 +42,16 @@ export async function POST(request: NextRequest) {
   const lastName = clean(body.lastName, 100);
   const email = clean(body.email, 255).toLowerCase();
   const phone = clean(body.phone, 40);
+  const consent = body.consent === true;
 
   const fieldErrors: Record<string, string> = {};
   if (!firstName) fieldErrors.firstName = 'First name is required.';
   if (!lastName) fieldErrors.lastName = 'Last name is required.';
   if (!email) fieldErrors.email = 'Email is required.';
   else if (!EMAIL_RE.test(email)) fieldErrors.email = 'Enter a valid email address.';
+  // Server-side re-check, not just a UI gate: the privacy policy promises
+  // consent before we collect this, so the request itself must carry it.
+  if (!consent) fieldErrors.consent = 'You must agree to the Privacy Policy to continue.';
 
   if (Object.keys(fieldErrors).length > 0) {
     return NextResponse.json(
@@ -64,6 +68,7 @@ export async function POST(request: NextRequest) {
         last_name: lastName,
         phone: phone || null,
         email,
+        consent_at: new Date().toISOString(),
       });
 
     if (error) throw error;

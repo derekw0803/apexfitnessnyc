@@ -95,6 +95,11 @@ export default function PrivacyPage() {
                 stripe.com/privacy
               </a>
             </li>
+            <li>
+              A private internal messaging channel (currently Discord) that notifies our team when
+              you submit the contact form, so a coach can follow up. Only your name, email, and
+              phone number are sent for this purpose; access to that channel is limited to our team
+            </li>
             <li>Law enforcement or regulators when required by valid legal process</li>
             <li>
               A successor entity in the event of a merger, acquisition, or sale of assets, subject
