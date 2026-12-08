@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getSessionClaims } from '@/lib/auth';
+import { getSessionClaims, verifyClientLink } from '@/lib/auth';
 import { getDb } from '@/lib/supabaseAdmin';
 
 export const runtime = 'nodejs';
@@ -19,7 +19,13 @@ function clean(value: unknown, max: number): string {
  *
  * client_id is re-derived server-side from the verified session on every
  * request, never taken from the request body, so a client can only ever
- * update their own row.
+ * update their own row. That claimed client_id is also re-checked against
+ * the database (verifyClientLink) before being used: an admin deactivating
+ * or purging this client's account clears clients.auth_user_id immediately,
+ * but a JWT issued before that change keeps carrying the stale client_id
+ * until it next refreshes (up to an hour) — without the re-check, a client
+ * whose link was just severed could still write to that row during that
+ * window.
  */
 export async function POST(request: NextRequest) {
   const claims = await getSessionClaims();
@@ -29,6 +35,13 @@ export async function POST(request: NextRequest) {
   }
 
   if (!claims.client_id) {
+    return NextResponse.json(
+      { success: false, error: "Your login isn't linked to a client profile yet." },
+      { status: 409 },
+    );
+  }
+
+  if (!(await verifyClientLink(claims.client_id, claims.sub))) {
     return NextResponse.json(
       { success: false, error: "Your login isn't linked to a client profile yet." },
       { status: 409 },

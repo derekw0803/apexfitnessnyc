@@ -10,7 +10,7 @@ import {
 import { ArrowRight } from 'lucide-react';
 import type { CSSProperties } from 'react';
 import Link from 'next/link';
-import { getSessionClaims } from '@/lib/auth';
+import { getSessionClaims, verifyClientLink } from '@/lib/auth';
 import { getDb } from '@/lib/supabaseAdmin';
 import { formatDollars } from '@/lib/plans';
 import { formatDate, formatJsonbEntries } from './format';
@@ -71,6 +71,18 @@ export default async function DashboardPage() {
   }
 
   if (!claims.client_id) {
+    return (
+      <UnlinkedNotice message="Your account isn't linked to a client profile yet. Contact your trainer to get set up." />
+    );
+  }
+
+  // The JWT's client_id claim doesn't retroactively update when an admin
+  // deactivates or purges this client's account — a token issued before
+  // that change keeps carrying the old client_id until it next refreshes
+  // (up to an hour). Re-check against current database state before using
+  // it to read any client data, rather than trusting the claim alone.
+  const stillLinked = await verifyClientLink(claims.client_id, claims.sub);
+  if (!stillLinked) {
     return (
       <UnlinkedNotice message="Your account isn't linked to a client profile yet. Contact your trainer to get set up." />
     );

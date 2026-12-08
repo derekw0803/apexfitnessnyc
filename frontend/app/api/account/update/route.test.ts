@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const getSessionClaimsMock = vi.fn();
+const verifyClientLinkMock = vi.fn();
 
 // Chain: getDb().from('clients').update({...}).eq('id', clientId)
 const eqFn = vi.fn();
@@ -10,6 +11,7 @@ const fromMock = vi.fn(() => ({ update: updateFn }));
 
 vi.mock('@/lib/auth', () => ({
   getSessionClaims: (...args: unknown[]) => getSessionClaimsMock(...args),
+  verifyClientLink: (...args: unknown[]) => verifyClientLinkMock(...args),
 }));
 
 vi.mock('@/lib/supabaseAdmin', () => ({
@@ -30,6 +32,8 @@ function makeRequest(body: unknown) {
 describe('POST /api/account/update', () => {
   beforeEach(() => {
     getSessionClaimsMock.mockReset();
+    verifyClientLinkMock.mockReset();
+    verifyClientLinkMock.mockResolvedValue(true); // linked by default; tests override to simulate a severed link
     fromMock.mockClear();
     updateFn.mockClear();
     eqFn.mockReset();
@@ -58,6 +62,23 @@ describe('POST /api/account/update', () => {
 
     expect(res.status).toBe(409);
     expect(data.success).toBe(false);
+    expect(fromMock).not.toHaveBeenCalled();
+  });
+
+  it('rejects a stale client_id claim once the database link has been severed', async () => {
+    getSessionClaimsMock.mockResolvedValue({
+      sub: 'user-1',
+      is_admin: false,
+      client_id: 'client-1',
+    });
+    verifyClientLinkMock.mockResolvedValue(false); // admin deactivated/purged this client after the JWT was issued
+
+    const res = await POST(makeRequest({ firstName: 'Ada', lastName: 'Lovelace' }));
+    const data = await res.json();
+
+    expect(res.status).toBe(409);
+    expect(data.success).toBe(false);
+    expect(verifyClientLinkMock).toHaveBeenCalledWith('client-1', 'user-1');
     expect(fromMock).not.toHaveBeenCalled();
   });
 

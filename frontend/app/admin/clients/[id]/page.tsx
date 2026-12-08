@@ -10,7 +10,7 @@ import {
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getSessionClaims, isAdminClaims } from '@/lib/auth';
+import { getSessionClaims, isAdminClaims, verifyIsAdmin } from '@/lib/auth';
 import { getDb } from '@/lib/supabaseAdmin';
 import { formatDollars } from '@/lib/plans';
 import InviteForm from './invite-form';
@@ -72,9 +72,12 @@ function fmtDate(value: string): string {
 }
 
 /**
- * Admin client detail. Same independent admin re-check as app/admin/page.tsx
- * — middleware.ts hides /admin/* by rule, but every page under this scope
- * re-verifies before rendering, per the "defense in depth" requirement.
+ * Admin client detail — the most sensitive admin page (health metrics,
+ * payments, address, offering/nutrition history for one named client).
+ * middleware.ts hides /admin/* by rule, but this page also re-verifies
+ * admin status against the database (verifyIsAdmin) before reading or
+ * rendering any of it, so a revoked admin's still-valid JWT can't see this
+ * data before the token expires.
  */
 export default async function AdminClientDetailPage({
   params,
@@ -82,7 +85,7 @@ export default async function AdminClientDetailPage({
   params: Promise<{ id: string }>;
 }) {
   const claims = await getSessionClaims();
-  if (!isAdminClaims(claims)) notFound();
+  if (!claims || !isAdminClaims(claims) || !(await verifyIsAdmin(claims.sub))) notFound();
 
   const { id } = await params;
   const db = getDb();

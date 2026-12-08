@@ -8,7 +8,7 @@ import {
   TableCell,
 } from '@/components/ui/table';
 import { notFound } from 'next/navigation';
-import { getSessionClaims, isAdminClaims } from '@/lib/auth';
+import { getSessionClaims, isAdminClaims, verifyIsAdmin } from '@/lib/auth';
 import { getDb } from '@/lib/supabaseAdmin';
 import { formatDollars } from '@/lib/plans';
 import ExpenseForm from './expense-form';
@@ -33,15 +33,16 @@ type Expense = {
 
 /**
  * Admin-only. middleware.ts already rewrites unauthenticated/non-admin
- * requests under /admin/* to a genuine 404, but this page independently
- * re-checks the fast-path claim before rendering — defense in depth against
- * a middleware matcher gap. The API routes behind the form/delete actions
- * re-verify against the database (verifyIsAdmin) before actually writing.
+ * requests under /admin/* to a genuine 404, but this page renders business
+ * expense records, so it also re-verifies admin status against the
+ * database (verifyIsAdmin) before reading or rendering any of them, not
+ * just the fast-path claim. The API routes behind the form/delete actions
+ * re-verify against the database too before actually writing.
  */
 export default async function ExpensesPage() {
   const claims = await getSessionClaims();
 
-  if (!isAdminClaims(claims)) notFound();
+  if (!claims || !isAdminClaims(claims) || !(await verifyIsAdmin(claims.sub))) notFound();
 
   const { data, error } = await getDb()
     .from('expenses')
