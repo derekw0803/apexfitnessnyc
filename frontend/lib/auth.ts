@@ -74,6 +74,32 @@ export async function verifyIsAdmin(authUserId: string): Promise<boolean> {
 }
 
 /**
+ * Database re-check that a claimed client_id still maps to a clients row
+ * owned by this auth user — the client-side counterpart to verifyIsAdmin()
+ * above, for the same reason: a client_id claim baked into a JWT doesn't
+ * retroactively update when the link it describes changes.
+ *
+ * clients.auth_user_id is cleared the moment an admin deactivates a
+ * client's login (deactivateClientAccount) or purges the account entirely
+ * (purgeClientAccount deletes the row outright), but a token issued before
+ * that change keeps carrying the old client_id until it next refreshes (up
+ * to an hour). Every read or write that scopes data by claims.client_id
+ * must call this first rather than trusting the claim alone — this is the
+ * actual gate on client-scoped sensitive data; the claim is only the fast
+ * path for routing/UI.
+ */
+export async function verifyClientLink(clientId: string, authUserId: string): Promise<boolean> {
+  const { data, error } = await getDb()
+    .from('clients')
+    .select('id')
+    .eq('id', clientId)
+    .eq('auth_user_id', authUserId)
+    .maybeSingle();
+
+  return !error && data !== null;
+}
+
+/**
  * Client-triggered account deletion: revokes login access only. The
  * client's clients row and all related business history (health_metrics,
  * training_payments, client_offerings, client_nutrition_plans) are left

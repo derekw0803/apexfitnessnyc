@@ -23,10 +23,10 @@ export async function proxy(request: NextRequest) {
 
   if (isAdminRoute) {
     // JWT claim only — fast path for routing. Every /admin page and
-    // /api/admin route independently re-checks (and every admin-gated
-    // write re-verifies against the database), so a stale claim here can
-    // only ever be too permissive for page *rendering*, never for an
-    // actual write — see lib/auth.ts's verifyIsAdmin().
+    // /api/admin route independently re-verifies admin status against the
+    // database (lib/auth.ts's verifyIsAdmin()) before reading or writing
+    // anything, so a stale claim here can only ever be too permissive for
+    // the routing decision itself, never for the data behind it.
     const isAdmin = (claims as Record<string, unknown>).is_admin === true;
 
     if (!isAdmin) {

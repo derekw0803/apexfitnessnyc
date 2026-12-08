@@ -11,7 +11,7 @@ import {
 } from '@/components/ui/table';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { getSessionClaims, isAdminClaims } from '@/lib/auth';
+import { getSessionClaims, isAdminClaims, verifyIsAdmin } from '@/lib/auth';
 import { getDb } from '@/lib/supabaseAdmin';
 
 export const metadata = pageMetadata({
@@ -36,8 +36,11 @@ type ClientRow = {
 /**
  * Admin client roster. middleware.ts already rewrites unauthenticated/
  * non-admin requests under /admin/* to a genuine 404 based on the JWT
- * claim, but this page independently re-checks (defense in depth against
- * middleware matcher gaps) before rendering anything.
+ * claim, but this page renders the full client roster (names, emails,
+ * enrollment/plan state), so the claim alone isn't enough: it also
+ * re-verifies admin status against the database (verifyIsAdmin) before
+ * reading or rendering anything, so a revoked admin's still-valid JWT
+ * can't see this page's data before the token expires.
  */
 export default async function AdminClientsPage({
   searchParams,
@@ -45,7 +48,7 @@ export default async function AdminClientsPage({
   searchParams: Promise<{ q?: string }>;
 }) {
   const claims = await getSessionClaims();
-  if (!isAdminClaims(claims)) notFound();
+  if (!claims || !isAdminClaims(claims) || !(await verifyIsAdmin(claims.sub))) notFound();
 
   const { q } = await searchParams;
   const query = (q ?? '').trim();
