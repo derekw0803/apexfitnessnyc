@@ -75,17 +75,27 @@ export async function POST(request: NextRequest) {
         // carry client_id in metadata; anonymous /programs purchases don't. This
         // branch is purely additive — the orders upsert above always runs the
         // same way regardless.
+        //
+        // Upserts on stripe_session_id with ignoreDuplicates so a retried or
+        // concurrently-delivered copy of this event can't create a second
+        // payment-history row for the same real payment (see orders upsert
+        // above, same idea). A plain insert here previously meant Stripe's
+        // at-least-once delivery could double-record one payment.
         if (session.metadata?.client_id) {
           const { error: paymentError } = await getDb()
             .from('training_payments')
-            .insert({
-              client_id: session.metadata.client_id,
-              payment_date: new Date().toISOString().slice(0, 10),
-              amount_cents: session.amount_total,
-              note: session.metadata?.plan_name
-                ? `Payment for ${session.metadata.plan_name}`
-                : null,
-            });
+            .upsert(
+              {
+                stripe_session_id: session.id,
+                client_id: session.metadata.client_id,
+                payment_date: new Date().toISOString().slice(0, 10),
+                amount_cents: session.amount_total,
+                note: session.metadata?.plan_name
+                  ? `Payment for ${session.metadata.plan_name}`
+                  : null,
+              },
+              { onConflict: 'stripe_session_id', ignoreDuplicates: true },
+            );
 
           if (paymentError) throw paymentError;
           console.log('[webhook] recorded training_payment for client', session.metadata.client_id);
@@ -98,12 +108,45 @@ export async function POST(request: NextRequest) {
         const paymentIntent = charge.payment_intent as string | null;
         if (!paymentIntent) break;
 
+        // charge.amount_refunded is the charge's cumulative refunded total
+        // (not a per-event delta), so re-applying it on a duplicate or
+        // out-of-order delivery of this event converges on the same value
+        // rather than double-counting. Compare it to the original charge
+        // amount to tell a partial refund from a full one instead of
+        // collapsing both into one "refunded" status.
+        const amountRefunded = charge.amount_refunded ?? 0;
+        const amountGross = charge.amount ?? 0;
+        const status = amountGross > 0 && amountRefunded >= amountGross
+          ? 'refunded'
+          : 'partially_refunded';
+
+        // Look up the session id so the same refund amount can be reflected
+        // on the matching training_payments ledger row, if there is one.
+        // orders_guard_refund_status (see migration) separately stops a
+        // later checkout.session.completed replay from undoing this.
+        const { data: order, error: lookupError } = await getDb()
+          .from('orders')
+          .select('stripe_session_id')
+          .eq('stripe_payment_intent', paymentIntent)
+          .maybeSingle<{ stripe_session_id: string }>();
+
+        if (lookupError) throw lookupError;
+
         const { error } = await getDb()
           .from('orders')
-          .update({ status: 'refunded' })
+          .update({ status, amount_refunded: amountRefunded })
           .eq('stripe_payment_intent', paymentIntent);
 
         if (error) throw error;
+
+        if (order?.stripe_session_id) {
+          const { error: paymentUpdateError } = await getDb()
+            .from('training_payments')
+            .update({ amount_refunded: amountRefunded })
+            .eq('stripe_session_id', order.stripe_session_id);
+
+          if (paymentUpdateError) throw paymentUpdateError;
+        }
         break;
       }
 
